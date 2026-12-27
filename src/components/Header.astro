@@ -31,12 +31,16 @@ const activeLinks = [
 			aria-label={zh ? '主選單' : 'Main menu'} aria-controls="main-nav" aria-expanded="false">
 			<span aria-hidden="true">☰</span>
 		</button>
-		<nav id="main-nav" class="absolute inset-x-0 top-full hidden flex-col gap-5 bg-slate-950 p-6 lg:static lg:flex lg:flex-row lg:items-center lg:gap-7 lg:bg-transparent lg:p-0">
+		<nav id="main-nav" class="absolute inset-x-0 top-full hidden flex-col gap-5 whitespace-nowrap bg-slate-950 p-6 lg:static lg:flex lg:flex-row lg:items-center lg:bg-transparent lg:p-0 xl:gap-7">
 			{activeLinks.map(link => (
 				<a href={link.href} class="text-sm font-medium text-slate-300 transition hover:text-cyan-400">
 					{link.label}
 				</a>
 			))}
+			<a href="https://demo.realt4.com/" target="_blank" rel="noopener noreferrer"
+				class="text-sm font-semibold text-cyan-300 transition hover:text-cyan-100">
+				{zh ? '線上展示 ↗' : 'Live Demo ↗'}
+			</a>
 		</nav>
 	</div>
 </header>

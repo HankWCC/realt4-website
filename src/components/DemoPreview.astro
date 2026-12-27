@@ -1,0 +1,60 @@
+---
+interface Props {
+  lang: 'en' | 'zh';
+}
+
+const zh = Astro.props.lang === 'zh';
+---
+
+<a class="preview" href="https://demo.realt4.com/" target="_blank" rel="noopener noreferrer">
+  <img
+    src="/assets/demo-preview.jpg"
+    width="1894"
+    height="856"
+    fetchpriority="high"
+    alt={zh
+      ? 'RealT4 數位孿生展示中的 3D 建築模型、樓層狀態、告警與感測器資訊'
+      : 'RealT4 digital twin showing a 3D building model, floor status, alerts and sensor readings'}
+  />
+  <span>{zh ? '▶ 開啟 3D 互動展示（另開分頁）' : '▶ Launch 3D Demo (New Tab)'}</span>
+</a>
+
+<style>
+  .preview {
+    display: block;
+    position: relative;
+    min-width: 0;
+    border-radius: 18px;
+    border: 1px solid rgb(103 232 249 / 45%);
+    background: #071722;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 40%), 0 0 36px rgb(34 211 238 / 12%);
+    transition: box-shadow .25s ease;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1894 / 856;
+    border-radius: inherit;
+  }
+
+  span {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    transform: translateY(40%);
+    padding: 10px 16px;
+    border: 1px solid rgb(94 234 212 / 65%);
+    border-radius: 999px;
+    background: #06232e;
+    color: #a0ffed;
+    font-size: clamp(12px, 1.1vw, 14px);
+    font-weight: 700;
+    box-shadow: 0 6px 20px rgb(0 0 0 / 45%);
+  }
+
+  .preview:is(:hover, :focus-visible) {
+    box-shadow: 0 0 0 2px #5eead4, 0 0 48px rgb(34 211 238 / 32%);
+  }
+</style>
