@@ -17,7 +17,7 @@ import Icon from './Icon.astro';
         <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
           <Icon name="lock-open" class="h-6 w-6" />
         </div>
-        <h3 class="text-lg font-bold text-white">擺脫單一硬體綁架</h3>
+        <h3 class="text-lg font-bold text-white">降低單一供應商依賴</h3>
         <div class="mt-4 space-y-3 text-sm">
           <div class="rounded-lg border border-red-500/20 bg-red-500/5 p-3">
             <div class="mb-1 text-[11px] font-semibold text-red-400">✕ 傳統門禁痛點</div>
@@ -35,15 +35,15 @@ import Icon from './Icon.astro';
         <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
           <Icon name="shield-alert" class="h-6 w-6" />
         </div>
-        <h3 class="text-lg font-bold text-white">消除雲端資安疑慮</h3>
+        <h3 class="text-lg font-bold text-white">降低外網中斷風險</h3>
         <div class="mt-4 space-y-3 text-sm">
           <div class="rounded-lg border border-red-500/20 bg-red-500/5 p-3">
             <div class="mb-1 text-[11px] font-semibold text-red-400">✕ 傳統門禁痛點</div>
-            <p class="text-slate-400">人員名單與進出資料上傳公有雲有外流風險，外網斷線時甚至無法管門。</p>
+            <p class="text-slate-400">門禁驗證若依賴公有雲，外網中斷可能影響人員通行與門禁管理。</p>
           </div>
           <div class="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
             <div class="mb-1 text-[11px] font-semibold text-emerald-400">✓ T-NEXUS LITE 解法</div>
-            <p class="text-slate-200"><strong class="text-white">100% 地端內網運作</strong>，資料完全留存於自有伺服器，斷開外網照常穩定管門。</p>
+            <p class="text-slate-200"><strong class="text-white">100% 地端內網運作</strong>，外網中斷時仍可透過內網管理門鎖並留存通行紀錄。</p>
           </div>
         </div>
       </div>
@@ -82,9 +82,9 @@ import Icon from './Icon.astro';
         <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
           <Icon name="server" class="h-5 w-5" />
         </div>
-        <h3 class="text-base font-bold text-white">100% 地端私有化</h3>
+        <h3 class="text-base font-bold text-white">資料主權與離線營運</h3>
         <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-          容器化快速部署於企業內部伺服器，免除雲端月租與資料外洩疑慮，資料主權完全自主。
+          採純地端（On-Premises）部署，通行驗證資料與人員名冊全數留存於內網，無須上雲。外網中斷時仍可正常驗證通行。
         </p>
       </div>
 
@@ -92,9 +92,9 @@ import Icon from './Icon.astro';
         <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
           <Icon name="cpu" class="h-5 w-5" />
         </div>
-        <h3 class="text-base font-bold text-white">標準 Modbus 工業協定</h3>
+        <h3 class="text-base font-bold text-white">自主研發與供應鏈資安</h3>
         <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-          單套系統支援 5 組硬體閘道、最多 64 道電子門鎖，擴充與替換硬體皆具高度彈性。
+          100% 台灣團隊自主研發，核心軟體非貼牌、來源透明，可配合政府機關與科技廠的供應鏈資安審查及長期在地維運需求。
         </p>
       </div>
 
@@ -102,9 +102,9 @@ import Icon from './Icon.astro';
         <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
           <Icon name="radio" class="h-5 w-5" />
         </div>
-        <h3 class="text-base font-bold text-white">主動控制＋被動稽核</h3>
+        <h3 class="text-base font-bold text-white">最小權限與完整稽核軌跡</h3>
         <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-          網頁端支援遠端開關門與卡片權限配對；後端自動定期輪詢，忠實記錄成功、失敗與狀態變化。
+          支援角色權限分級（RBAC），依職責授予必要權限。集中留存開關門操作、刷卡結果與異常紀錄，供業主執行內控及資安稽核。
         </p>
       </div>
 
@@ -112,9 +112,9 @@ import Icon from './Icon.astro';
         <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
           <Icon name="layout-dashboard" class="h-5 w-5" />
         </div>
-        <h3 class="text-base font-bold text-white">現代化網頁管理介面</h3>
+        <h3 class="text-base font-bold text-white">原廠在地技術支援</h3>
         <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
-          支援電腦與行動裝置 RWD 響應式瀏覽，無需安裝任何電腦端軟體即可隨時管理。
+          台灣研發團隊直接提供導入諮詢、既有設備整合評估與維護支援，協助 SI 釐清交付範圍，降低專案交付與售後維運風險。
         </p>
       </div>
     </div>
