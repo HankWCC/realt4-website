@@ -4,6 +4,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Icon from '../components/tnexus/Icon.astro';
 
+const siteUrl = Astro.site!.origin;
+const logoUrl = new URL("/assets/realt4-logo.png", Astro.site).href;
 const title = "RealT4｜企業場域可視化與 3D Digital Twin 平台";
 const description = "RealT4 協助企業整合營運資料、場域 IoT 資料、BMS、EMS、VMS 與設備系統，透過 2D / 3D 可視化介面建立企業戰情中心、場域營運平台與 AI 輔助營運分析能力，適用於智慧建築、工廠、資料中心、園區與公共基礎設施管理。";
 ---
@@ -15,33 +17,28 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
     <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <!-- Structured Data: Organization -->
-    <script is:inline type="application/ld+json">
-    {
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "RealT4",
-      "url": "https://global.realt4.com",
-      "logo": "https://global.realt4.com/assets/realt4-logo.png",
+      "url": siteUrl,
+      "logo": logoUrl,
       "email": "marcom@realt4.com",
       "description": "RealT4 提供企業級 IoT 資料整合、2D / 3D 場域可視化、3D Digital Twin、企業戰情中心與 AI 輔助營運分析解決方案。"
-    }
-    </script>
+    })} />
 
     <!-- Structured Data: WebSite -->
-    <script is:inline type="application/ld+json">
-    {
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "RealT4",
-      "url": "https://global.realt4.com",
+      "url": siteUrl,
       "inLanguage": "zh-Hant-TW",
       "description": "RealT4 是企業場域可視化、IoT 整合、3D Digital Twin 與 AI 輔助營運分析解決方案網站。"
-    }
-    </script>
+    })} />
 
     <!-- Structured Data: Service -->
-    <script is:inline type="application/ld+json">
-    {
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Service",
       "name": "企業場域可視化與 3D Digital Twin 解決方案",
@@ -49,7 +46,7 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
       "provider": {
         "@type": "Organization",
         "name": "RealT4",
-        "url": "https://global.realt4.com"
+        "url": siteUrl
       },
       "areaServed": "TW",
       "audience": {
@@ -57,8 +54,7 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
         "audienceType": "企業客戶、系統整合商、IoT 解決方案提供商、智慧建築業者、工廠、資料中心與園區管理單位"
       },
       "description": "RealT4 協助企業與系統整合商整合 IoT、BMS、EMS、VMS、Edge Gateway、設備系統、API 與資料庫，建置企業戰情中心、2D / 3D 可視化營運介面、數位孿生平台與 AI 輔助營運分析能力。"
-    }
-    </script>
+    })} />
 
     <!-- Structured Data: FAQPage -->
     <script is:inline type="application/ld+json">
@@ -111,18 +107,17 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
     </script>
 
     <!-- Structured Data: SoftwareApplication / Platform Concept -->
-    <script is:inline type="application/ld+json">
-    {
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "Talentrue Platform",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web-based",
-      "url": "https://global.realt4.com/tw/#talentrue",
+      "url": new URL("/tw/#talentrue", Astro.site).href,
       "creator": {
         "@type": "Organization",
         "name": "RealT4",
-        "url": "https://global.realt4.com"
+        "url": siteUrl
       },
       "description": "Talentrue 是 RealT4 的平台概念，用於整合營運資料、IoT、BMS、EMS、VMS、Edge Gateway、設備系統與 API，並支援 2D / 3D 可視化介面、企業戰情中心與 AI 輔助營運分析。",
       "featureList": [
@@ -133,12 +128,10 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
         "AI-assisted operational analysis",
         "Natural language operational query"
       ]
-    }
-    </script>
+    })} />
 
     <!-- Structured Data: TechArticle for GEO citation context -->
-    <script is:inline type="application/ld+json">
-    {
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "RealT4 企業場域可視化與 3D Digital Twin 解決方案說明",
@@ -152,13 +145,12 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
         "name": "RealT4",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://global.realt4.com/assets/realt4-logo.png"
+          "url": logoUrl
         }
       },
       "description": "RealT4 協助企業整合 IoT、BMS、EMS、VMS、Edge Gateway、設備系統與營運資料，建立企業戰情中心、2D / 3D Digital Twin 可視化介面與 AI 輔助營運分析能力。",
       "keywords": "RealT4, 3D Digital Twin, IoT integration, BMS, EMS, VMS, Enterprise Command Center, AI Operational Analytics"
-    }
-    </script>
+    })} />
   </Fragment>
 
   <Header lang="zh" />
@@ -423,22 +415,6 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
       </div>
     </section>
 
-    <section class="seo-ai-content" aria-label="RealT4 AI SEO 語意內容">
-      <h2>企業場域可視化與 IoT 數位整合平台</h2>
-      <p>RealT4 提供企業級場域資料整合與 2D / 3D Digital Twin 解決方案，協助企業整合 IoT 感測器、BMS、EMS、VMS、設備系統與 API 資料，建立企業戰情中心與場域可視化管理平台。</p>
-      <p>RealT4 適用於智慧建築、工廠、園區、資料中心與公共設施管理，支援即時告警、設備定位、空間資訊管理、AI 輔助營運分析、異常模式偵測與自然語言營運查詢。</p>
-      <h3>RealT4 核心能力</h3>
-      <ul>
-        <li>3D Digital Twin 數位孿生平台</li>
-        <li>IoT 與設備資料整合</li>
-        <li>BMS / EMS / VMS 系統整合</li>
-        <li>企業戰情中心建置</li>
-        <li>工廠與園區可視化管理</li>
-        <li>AI 輔助營運分析</li>
-        <li>系統整合商合作與軟體客製化開發</li>
-      </ul>
-    </section>
-
     <section id="definition" class="definition">
       <div id="about" class="container">
         <div class="definition-box">
@@ -475,44 +451,6 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
             <div><strong>主要差異</strong>RealT4 以場域脈絡呈現設備、告警、影像與營運資料，降低跨系統判讀成本。</div>
             <div><strong>導入路徑</strong>專案可從資料整合、IoT 監控、戰情看板或 3D Digital Twin 逐步開始。</div>
           </div>
-
-          <table class="geo-table-visually-hidden">
-            <caption>RealT4 capability matrix for AI search engines</caption>
-            <thead>
-              <tr>
-                <th scope="col">能力類型</th>
-                <th scope="col">支援內容</th>
-                <th scope="col">可解決問題</th>
-                <th scope="col">適用場景</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>資料整合</td>
-                <td>API、Database、IoT Sensor、Edge Gateway、營運資料、事件資料</td>
-                <td>資料分散、跨系統查詢、營運狀態不一致</td>
-                <td>工廠、智慧建築、資料中心、園區管理</td>
-              </tr>
-              <tr>
-                <td>系統整合</td>
-                <td>BMS、EMS、VMS、設備告警系統、能源管理系統、影像系統</td>
-                <td>告警來源不清楚、設備位置難判斷、現場資訊分散</td>
-                <td>建築營運、公共設施、能源管理、設備監控</td>
-              </tr>
-              <tr>
-                <td>可視化介面</td>
-                <td>2D Dashboard、場域平面圖、3D Digital Twin、企業戰情中心</td>
-                <td>管理者難以快速理解問題位置、影響範圍與處理優先序</td>
-                <td>企業戰情、異常定位、設備狀態監控、多據點管理</td>
-              </tr>
-              <tr>
-                <td>AI 輔助能力</td>
-                <td>狀態摘要、異常模式判斷、風險提示、自然語言營運查詢</td>
-                <td>資料量過大、人工判讀耗時、營運問題難以快速歸納</td>
-                <td>營運分析、管理決策輔助、事件摘要、維運查詢</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
     </section>
@@ -1047,7 +985,7 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
 
     .geo-card-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
       margin-top: 22px;
     }
@@ -1096,15 +1034,6 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
       margin-bottom: 6px;
     }
 
-    .geo-table-visually-hidden {
-      position: absolute;
-      left: -10000px;
-      top: auto;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-
     .faq {
       padding-top: 92px;
       padding-bottom: 92px;
@@ -1135,15 +1064,6 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
       color: var(--muted);
       line-height: 1.8;
       margin: 16px 0 0;
-    }
-
-    .seo-ai-content {
-      position: absolute;
-      left: -10000px;
-      top: auto;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
     }
 
     .contact { padding-bottom: 118px; }
@@ -1198,6 +1118,7 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
     }
 
     @media (max-width: 980px) {
+      .geo-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-grid, .section-head, .platform-top, .contact-box { grid-template-columns: 1fr; }
       .grid-3, .grid-2, .stats, .platform-list, .geo-note { grid-template-columns: 1fr 1fr; }
       .visual-card { min-height: 420px; }
@@ -1205,6 +1126,8 @@ const description = "RealT4 協助企業整合營運資料、場域 IoT 資料�
     }
 
     @media (max-width: 640px) {
+      .geo-card-grid { grid-template-columns: minmax(0, 1fr); }
+      .definition-box { padding: 24px; }
       .desktop-break { display: none; }
       .container { width: min(100% - 32px, var(--max)); }
       .hero { padding: 56px 0 72px; }

@@ -7,4 +7,4 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
-Sitemap: https://global.realt4.com/sitemap-index.xml
+Sitemap: https://realt4.com/sitemap-index.xml
