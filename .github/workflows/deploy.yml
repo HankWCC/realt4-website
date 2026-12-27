@@ -27,7 +27,7 @@ jobs:
       - run: npm run build
       - name: Verify published files
         run: |
-          for file in index.html tw/index.html t-nexus-lite/index.html robots.txt CNAME assets/favicon.png assets/realt4-logo.png; do
+          for file in index.html tw/index.html t-nexus-lite/index.html robots.txt sitemap-index.xml sitemap-0.xml CNAME assets/favicon.png assets/realt4-logo.png; do
             test -s "dist/$file" || { echo "Missing dist/$file"; exit 1; }
           done
       - uses: actions/upload-pages-artifact@v4
