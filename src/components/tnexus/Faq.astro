@@ -11,7 +11,7 @@ import Icon from './Icon.astro';
     </div>
 
     <div class="mt-12 space-y-4">
-      <div class="faq-item open rounded-xl border border-slate-800 bg-slate-900/80">
+      <div class="faq-item rounded-xl border border-slate-800 bg-slate-900/80">
         <button type="button" class="flex w-full items-center justify-between px-6 py-4 text-left text-base font-semibold text-white">
           <span>沒有外網（網際網路）可以使用嗎？</span>
           <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-300" />
@@ -43,6 +43,18 @@ import Icon from './Icon.astro';
         <div class="faq-content">
           <p class="px-6 pb-5 text-sm leading-relaxed text-slate-400">
             標準版單套系統預設支援 <strong class="text-slate-200">5 組 Modbus TCP 閘道、最多 64 道電子門鎖</strong>（Locks 1–14、15–28、29–42、43–56、57–64）。若您的場域有超過 64 道門鎖的擴充需求，也歡迎聯繫我們規劃客製化部署方案。
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item rounded-xl border border-slate-800 bg-slate-900/80">
+        <button type="button" class="flex w-full items-center justify-between px-6 py-4 text-left text-base font-semibold text-white">
+          <span>SI 投標前，原廠能協助評估哪些規格？</span>
+          <Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-300" />
+        </button>
+        <div class="faq-content">
+          <p class="px-6 pb-5 text-sm leading-relaxed text-slate-400">
+            請提供門鎖數量、控制器型號與標案的資安要求。台灣研發團隊可協助核對 Modbus TCP 相容性、閘道配置及地端部署條件。
           </p>
         </div>
       </div>

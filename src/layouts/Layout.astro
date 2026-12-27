@@ -2,11 +2,20 @@
 interface Props {
 	title: string;
 	description?: string;
-	customSocialMeta?: boolean;
+	canonical?: string | URL;
+	hreflang?: Record<string, string | URL>;
+	ogImage?: string | URL;
 	lang?: 'en' | 'zh';
 }
 
 const { title, description = "RealT4 | Data-Driven Digital Twins for Visual Operations", lang = "en" } = Astro.props;
+const canonical = new URL(Astro.props.canonical ?? Astro.url.pathname, Astro.site);
+canonical.pathname = canonical.pathname.replace(/\/*$/, '/');
+const image = new URL(Astro.props.ogImage ?? '/assets/realt4-logo.png', Astro.site);
+const isHomepage = canonical.pathname === '/' || canonical.pathname === '/tw/';
+const hreflang = Astro.props.hreflang ?? (isHomepage
+	? { en: '/', 'zh-Hant': '/tw/', 'x-default': '/' }
+	: { [lang === 'zh' ? 'zh-Hant' : 'en']: canonical });
 ---
 
 <!DOCTYPE html>
@@ -17,16 +26,22 @@ const { title, description = "RealT4 | Data-Driven Digital Twins for Visual Oper
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<link rel="icon" type="image/png" href="/assets/favicon.png" />
-		
-		{!Astro.props.customSocialMeta && (
-			<Fragment>
-				<meta property="og:title" content={title} />
-				<meta property="og:description" content={description} />
-				<meta property="og:type" content="website" />
-				<meta property="og:image" content="https://global.realt4.com/assets/realt4-logo.png" />
-				<meta name="twitter:card" content="summary_large_image" />
-			</Fragment>
-		)}
+		<link rel="canonical" href={canonical} />
+		{Object.entries(hreflang).map(([language, href]) => (
+			<link rel="alternate" hreflang={language} href={new URL(href, Astro.site)} />
+		))}
+
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="RealT4" />
+		{lang === 'zh' && <meta property="og:locale" content="zh_TW" />}
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={image} />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={image} />
 
 		<style is:global>
 			:root {
