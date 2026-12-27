@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'Modbus TCP 門禁整合實務：SI 如何無痛升級既有控制器與閘道器？ | RealT4';
+const description = '專為 SI 工程師整理的工業標準門禁整合指南，說明如何透過 Modbus TCP 協定銜接既有門鎖控制器與閘道器，降低汰換成本與施工風險。';
+---
+
+<Layout 
+	title={title} 
+	description={description} 
+	lang="zh" 
+	hreflang={{ 'zh-Hant': 'https://global.realt4.com/blog/modbus-tcp-access-control-integration/' }}
+>
+	<Header lang="zh" />
+	
+	<main class="py-12 sm:py-20">
+		<article class="rt4-container max-w-4xl">
+			<!-- Top Navigation & Meta -->
+			<div class="mb-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+				<a href="/blog/" class="group flex items-center text-sm font-medium text-slate-400 transition hover:text-cyan-400">
+					<span class="mr-2 transition-transform group-hover:-translate-x-1">←</span> 返回技術專欄
+				</a>
+				<div class="flex items-center gap-3 text-xs text-slate-500">
+					<span class="rounded-full bg-cyan-500/10 px-2 py-1 text-cyan-400 ring-1 ring-inset ring-cyan-500/20">系統整合</span>
+					<span>2026-09-03</span>
+					<span class="hidden sm:inline">·</span>
+					<span class="hidden sm:inline">閱讀約 4 分鐘</span>
+				</div>
+			</div>
+
+			<!-- Article Header -->
+			<header class="mb-12">
+				<h1 class="mb-6 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+					Modbus TCP 門禁整合實務：SI 如何無痛升級既有控制器與閘道器？
+				</h1>
+				<div class="h-1 w-20 bg-cyan-500"></div>
+			</header>
+
+			<!-- Article Content -->
+			<div class="prose prose-invert max-w-none space-y-12 text-slate-300 leading-relaxed">
+				
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-4">為什麼既有場域升級門禁最怕「打掉重練、重新拉線」？</h2>
+					<p>
+						對於系統整合商（SI）而言，最困難的專案往往不是新建設場，而是「既有場域的升級」。很多業主希望提升管理效率或增加資安控制，但面對牆內已經拉好的數百條線路與既有的控制器，最擔心的就是為了更換系統而必須重新佈線，這不僅導致施工成本飆升，更可能導致營運中斷。
+					</p>
+					<p class="mt-4">
+						要實現「無痛升級」的關鍵，在於尋找一個能夠兼容既有硬體且被工業界廣泛接受的標準通訊協定。
+					</p>
+				</section>
+
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">Modbus TCP 的整合優勢</h2>
+					<p>
+						Modbus TCP 作為工業自動化（Industrial Automation）的標準協定，在門禁整合中具有極高的實務價值：
+					</p>
+					<div class="grid gap-6 mt-4">
+						<div class="rounded-lg border border-white/10 bg-white/5 p-6">
+							<h3 class="mb-2 font-bold text-white">1. 極低的進入門檻與高相容性</h3>
+							<p class="text-sm text-slate-400">
+								絕大多數的工業閘道器（Gateway）與控制器都支援 Modbus TCP。這意味著 SI 可以將既有的硬體透過簡單的協定轉換，直接接入新系統，無需大規模汰換控制器。
+							</p>
+						</div>
+						<div class="rounded-lg border border-white/10 bg-white/5 p-6">
+							<h3 class="mb-2 font-bold text-white">2. 架構單純且易於除錯</h3>
+							<p class="text-sm text-slate-400">
+								Modbus TCP 採用 Client/Server 架構，透過標準的 TCP/IP 網路傳輸。對於工程師而言，使用簡單的 Modbus Poll 工具即可快速驗證點位通訊是否正常，大幅縮短現場除錯時間。
+							</p>
+						</div>
+						<div class="rounded-lg border border-white/10 bg-white/5 p-6">
+							<h3 class="mb-2 font-bold text-white">3. 靈活的點位擴充能力</h3>
+							<p class="text-sm text-slate-400">
+								透過 Modbus 暫存器（Register）的對應，可以輕鬆定義門鎖狀態、開鎖指令與感應紀錄，讓系統能根據場域規模靈活調整管理點位。
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">SI 現場評估 3 步驟清單</h2>
+					<p>
+						在投標或規劃階段，建議 SI 工程師採取以下步驟核對既有場域的整合可行性：
+					</p>
+					<div class="space-y-4 mt-4">
+						<div class="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10">
+							<div class="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">1</div>
+							<div>
+								<h4 class="text-white font-medium mb-1">盤點既有門鎖數量與點位規模</h4>
+								<p class="text-sm text-slate-400">確認總門數是否在單套系統管理範圍內（例如 T-NEXUS LITE 支援最高 64 道門鎖），並確認各點位之間的網路佈線狀態。</p>
+							</div>
+						</div>
+						<div class="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10">
+							<div class="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">2</div>
+							<div>
+								<h4 class="text-white font-medium mb-1">確認控制器與閘道器協定相容性</h4>
+								<p class="text-sm text-slate-400">檢查既有設備是否支援 Modbus TCP 或可透過 Modbus RTU-to-TCP 轉換器進行銜接，確認暫存器對應表（Register Map）是否可獲取。</p>
+							</div>
+						</div>
+						<div class="flex gap-4 p-4 rounded-lg bg-white/5 border border-white/10">
+							<div class="flex-shrink-0 w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold">3</div>
+							<div>
+								<h4 class="text-white font-medium mb-1">確認內網離線部署與備援條件</h4>
+								<p class="text-sm text-slate-400">評估伺服器部署位置，確保系統能在純地端環境運行，並確認在網路中斷時，控制器是否具有基本的本地緩存功能。</p>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">原廠在地協作：降低投標風險</h2>
+					<p>
+						工業整合最忌諱「猜測」。在正式投標前，由原廠研發團隊直接參與技術核對，可以有效避免後續施工時發現協定不相容的風險。
+					</p>
+					<p class="mt-4">
+						透過提供既有設備的規格書，我們能協助 SI 快速判斷整合路徑，並提供對應的暫存器配置建議，確保專案能如期交付且成本受控。
+					</p>
+				</section>
+			</div>
+
+			<!-- CTA Section -->
+			<section class="mt-20 rounded-[var(--radius)] border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-transparent p-8 sm:p-12">
+				<div class="text-center">
+					<h2 class="mb-4 text-2xl font-bold text-white sm:text-3xl">需要 Modbus TCP 整合技術支援？</h2>
+					<p class="mx-auto mb-10 max-w-2xl text-slate-400">
+						T-NEXUS LITE 內建支援 Modbus TCP 工業標準，讓 SI 能以最精簡的成本升級既有門禁架構。無論是既有控制器銜接或新場域規劃，我們提供完整在地技術對接。
+					</p>
+					<div class="flex flex-wrap justify-center gap-4">
+						<a href="/t-nexus-lite/" class="rounded-full bg-cyan-500 px-8 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-400 hover:scale-105">
+							查看 T-NEXUS LITE 完整規格
+						</a>
+						<a href="/t-nexus-lite/#demo" class="rounded-full border border-white/20 bg-white/5 px-8 py-3 text-sm font-bold text-white transition hover:bg-white/10 hover:scale-105">
+							預約 Demo / SI 專案諮詢
+						</a>
+					</div>
+				</div>
+			</section>
+		</article>
+	</main>
+
+	<Footer lang="zh" />
+</Layout>

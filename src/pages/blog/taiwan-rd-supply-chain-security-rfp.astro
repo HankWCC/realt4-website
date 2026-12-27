@@ -1,0 +1,128 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = '為什麼科技廠與政府標案堅持「地端門禁」與「台灣自主研發」？3 個 RFP 審查重點 | RealT4';
+const description = '解析台灣政府機關、科技廠房與金融業在門禁標案 RFP 中最重視的 3 大合規指標：100% 台灣團隊自主研發、供應鏈透明與純地端資料主權。';
+---
+
+<Layout 
+	title={title} 
+	description={description} 
+	lang="zh" 
+	hreflang={{ 'zh-Hant': 'https://global.realt4.com/blog/taiwan-rd-supply-chain-security-rfp/' }}
+>
+	<Header lang="zh" />
+	
+	<main class="py-12 sm:py-20">
+		<article class="rt4-container max-w-4xl">
+			<!-- Top Navigation & Meta -->
+			<div class="mb-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+				<a href="/blog/" class="group flex items-center text-sm font-medium text-slate-400 transition hover:text-cyan-400">
+					<span class="mr-2 transition-transform group-hover:-translate-x-1">←</span> 返回技術專欄
+				</a>
+				<div class="flex items-center gap-3 text-xs text-slate-500">
+					<span class="rounded-full bg-cyan-500/10 px-2 py-1 text-cyan-400 ring-1 ring-inset ring-cyan-500/20">合規與資安</span>
+					<span>2026-11-11</span>
+					<span class="hidden sm:inline">·</span>
+					<span class="hidden sm:inline">閱讀約 4 分鐘</span>
+				</div>
+			</div>
+
+			<!-- Article Header -->
+			<header class="mb-12">
+				<h1 class="mb-6 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+					為什麼科技廠與政府標案堅持「地端門禁」與「台灣自主研發」？3 個 RFP 審查重點
+				</h1>
+				<div class="h-1 w-20 bg-cyan-500"></div>
+			</header>
+
+			<!-- Article Content -->
+			<div class="prose prose-invert max-w-none space-y-12 text-slate-300 leading-relaxed">
+				
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-4">標案審查從「設備功能」轉向「供應鏈資安與合規」</h2>
+					<p>
+						對於台灣的政府機關、半導體科技廠以及金融機構而言，門禁系統不再僅僅是「能開門」的工具，而是整體物理資安（Physical Security）架構中的關鍵環節。在近年的 RFP（需求建議書）審查中，我們發現評審委員對「功能描述」的關注度在下降，而對「供應鏈來源」與「資料管控權」的審查則變得極其嚴苛。
+					</p>
+					<p class="mt-4">
+						當標案規模達到一定程度，或涉及敏感區域（如研發中心、伺服器機房）時，SI（系統整合商）如果僅能提供產品規格書，而無法說明軟體研發來源與資料流向，往往會在資安審查階段被直接刷掉。
+					</p>
+				</section>
+
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">RFP 審查重點一：研發來源透明（100% 台灣團隊自主研發）</h2>
+					<p>
+						許多門禁品牌採取「貼牌（White Label）」模式，核心軟體由海外第三方開發，台灣僅負責銷售與基礎維護。但在高規格標案中，這被視為潛在的供應鏈風險。
+					</p>
+					<div class="mt-4 rounded-lg border border-white/10 bg-white/5 p-6">
+						<h3 class="mb-2 font-bold text-white">為什麼「自主研發」至關重要？</h3>
+						<ul class="list-disc list-inside text-sm text-slate-400 space-y-2">
+							<li><span class="text-slate-200">核心透明度：</span> 無需擔心隱藏的後門或非預期的外部連線。</li>
+							<li><span class="text-slate-200">快速響應：</span> 當客戶要求微調功能或修正漏洞時，原廠研發團隊能直接介入，無需等待海外原廠排期。</li>
+							<li><span class="text-slate-200">在地支援：</span> 能配合台灣特定的合規審查（如政府機關的資安稽核）提供詳細的技術說明。</li>
+						</ul>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">RFP 審查重點二：資料主權在地化（純地端獨立部署）</h2>
+					<p>
+						雲端門禁雖然部署快速，但對於重視資安的企業來說，「資料出境」或「託管於第三方雲端」是絕對的紅線。
+					</p>
+					<p class="mt-4">
+						純地端（On-Premises）部署確保了：
+					</p>
+					<div class="grid gap-4 mt-4">
+						<div class="flex gap-3">
+							<span class="text-cyan-400">✔</span>
+							<p class="text-sm text-slate-400"><strong class="text-slate-200">零強制上雲：</strong> 系統在完全斷網（Air-gapped）環境下仍能正常運作，杜絕外部攻擊風險。</p>
+						</div>
+						<div class="flex gap-3">
+							<span class="text-cyan-400">✔</span>
+							<p class="text-sm text-slate-400"><strong class="text-slate-200">資料完全掌控：</strong> 人員名冊、權限設定、進出紀錄全部儲存在企業自有伺服器中，符合個資法與內部稽核要求。</p>
+						</div>
+					</div>
+				</section>
+
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">RFP 審查重點三：最小權限與稽核軌跡（RBAC 分級）</h2>
+					<p>
+						合格的工業級門禁系統必須支援精細的角色權限控管（Role-Based Access Control, RBAC）。
+					</p>
+					<div class="rounded-lg border border-white/10 bg-white/5 p-6">
+						<p class="text-sm text-slate-400 mb-4">
+							在建議書中，SI 應強調系統如何落實以下機制：
+						</p>
+						<ul class="list-decimal list-inside text-sm text-slate-400 space-y-3">
+							<li><span class="text-slate-200">管理員分級：</span> 區分「系統管理員」、「權限操作員」與「單純檢視員」，避免權限過大導致的操作失誤。</li>
+							<li><span class="text-slate-200">完整操作日誌：</span> 每一筆權限變更（誰、在何時、將誰的權限改為什麼）都必須有不可篡改的紀錄。</li>
+							<li><span class="text-slate-200">通行紀錄稽核：</span> 提供快速且精準的日誌查詢功能，以應對緊急的資安事件追溯。</li>
+						</ul>
+					</div>
+				</section>
+			</div>
+
+			<!-- CTA Section -->
+			<section class="mt-20 rounded-[var(--radius)] border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-transparent p-8 sm:p-12">
+				<div class="text-center">
+					<h2 class="mb-4 text-2xl font-bold text-white sm:text-3xl">追求最高合規標準的門禁方案？</h2>
+					<p class="mx-auto mb-10 max-w-2xl text-slate-400">
+						T-NEXUS LITE 由 100% 台灣團隊自主研發，專為高資安要求場域設計。採純地端獨立部署，確保資料主權完全在地化，完美對接科技廠與政府標案的 RFP 審查要求。
+					</p>
+					<div class="flex flex-wrap justify-center gap-4">
+						<a href="/t-nexus-lite/" class="rounded-full bg-cyan-500 px-8 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-400 hover:scale-105">
+							查看 T-NEXUS LITE 完整規格
+						</a>
+						<a href="/t-nexus-lite/#demo" class="rounded-full border border-white/20 bg-white/5 px-8 py-3 text-sm font-bold text-white transition hover:bg-white/10 hover:scale-105">
+							預約 Demo / SI 專案諮詢
+						</a>
+					</div>
+				</div>
+			</section>
+		</article>
+	</main>
+
+	<Footer lang="zh" />
+</Layout>

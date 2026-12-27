@@ -5,6 +5,30 @@ import Footer from '../../components/Footer.astro';
 
 const title = '技術專欄與選型指南 | RealT4';
 const description = '專為 SI 系統整合商與企業採購打造的技術文章，涵蓋地端門禁系統選型、資安合規審查、供應鏈安全與場域整合架構。';
+
+const posts = [
+	{
+		title: 'SI 選型指南：地端門禁 vs. 雲端訂閱制門禁完整比較',
+		description: '從斷網風險、資料主權、供應鏈資安到長期持有成本（TCO），完整解析純地端門禁與雲端訂閱制門禁差異，提供台灣 SI 與科技廠採購 RFP 審查重點。',
+		date: '2026-12-28',
+		category: '選型指南',
+		href: '/blog/on-premises-vs-cloud-access-control/',
+	},
+	{
+		title: '為什麼科技廠與政府標案堅持「地端門禁」與「台灣自主研發」？3 個 RFP 審查重點',
+		description: '解析台灣政府機關、科技廠房與金融業在門禁標案 RFP 中最重視的 3 大合規指標：100% 台灣團隊自主研發、供應鏈透明與純地端資料主權。',
+		date: '2026-11-11',
+		category: '合規與資安',
+		href: '/blog/taiwan-rd-supply-chain-security-rfp/',
+	},
+	{
+		title: 'Modbus TCP 門禁整合實務：SI 如何無痛升級既有控制器與閘道器？',
+		description: '專為 SI 工程師整理的工業標準門禁整合指南，說明如何透過 Modbus TCP 協定銜接既有門鎖控制器與閘道器，降低汰換成本與施工風險。',
+		date: '2026-09-03',
+		category: '系統整合',
+		href: '/blog/modbus-tcp-access-control-integration/',
+	},
+];
 ---
 
 <Layout 
@@ -26,30 +50,31 @@ const description = '專為 SI 系統整合商與企業採購打造的技術文�
 				</p>
 			</header>
 
-			<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-				<!-- Article Card 1 -->
-				<a 
-					href="/blog/on-premises-vs-cloud-access-control/" 
-					class="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius)] border border-white/10 bg-white/5 p-8 transition-all hover:bg-white/[0.08] hover:border-cyan-500/30 hover:-translate-y-1"
-				>
-					<div>
-						<div class="mb-4 flex items-center gap-2">
-							<span class="rounded-full bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-400 ring-1 ring-inset ring-cyan-500/20">
-								選型指南
-							</span>
-							<span class="text-xs text-slate-500">2026-12-28</span>
+			<div class="grid gap-8 md:grid-cols-3">
+				{posts.map(post => (
+					<a 
+						href={post.href} 
+						class="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius)] border border-white/10 bg-white/5 p-8 transition-all hover:bg-white/[0.08] hover:border-cyan-500/30 hover:-translate-y-1 h-full"
+					>
+						<div>
+							<div class="mb-4 flex items-center gap-2">
+								<span class="rounded-full bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-400 ring-1 ring-inset ring-cyan-500/20">
+									{post.category}
+								</span>
+								<span class="text-xs text-slate-500">{post.date}</span>
+							</div>
+							<h3 class="mb-3 text-xl font-bold text-white transition group-hover:text-cyan-400">
+								{post.title}
+							</h3>
+							<p class="text-sm leading-relaxed text-slate-400 line-clamp-3">
+								{post.description}
+							</p>
 						</div>
-						<h3 class="mb-3 text-xl font-bold text-white transition group-hover:text-cyan-400">
-							SI 選型指南：地端門禁 vs. 雲端訂閱制門禁完整比較
-						</h3>
-						<p class="text-sm leading-relaxed text-slate-400 line-clamp-3">
-							從斷網風險、資料主權、供應鏈資安到長期持有成本（TCO），完整解析純地端門禁與雲端訂閱制門禁差異，提供台灣 SI 與科技廠採購 RFP 審查重點。
-						</p>
-					</div>
-					<div class="mt-8 flex items-center text-sm font-semibold text-cyan-400 transition group-hover:gap-2">
-						閱讀全文 <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
-					</div>
-				</a>
+						<div class="mt-8 flex items-center text-sm font-semibold text-cyan-400 transition group-hover:gap-2">
+							閱讀全文 <span class="ml-1 transition-transform group-hover:translate-x-1">→</span>
+						</div>
+					</a>
+				))}
 			</div>
 		</div>
 	</main>
