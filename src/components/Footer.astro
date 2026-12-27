@@ -17,6 +17,13 @@ const copyrightText = lang === 'zh'
 			<span class="text-sm font-medium opacity-80">RealT4</span>
 		</div>
 		<slot />
+		<address class="flex flex-col items-center gap-2 text-sm not-italic text-slate-400 sm:flex-row sm:gap-4">
+			<a href="mailto:bd.rt4@realt4.com" class="text-cyan-300 underline-offset-4 hover:underline focus-visible:underline">
+				bd.rt4@realt4.com
+			</a>
+			<span aria-hidden="true" class="hidden text-slate-600 sm:inline">·</span>
+			<span lang="en">Taipei, Taiwan</span>
+		</address>
 		<p class="text-xs text-slate-500">
 			{copyrightText}
 		</p>
