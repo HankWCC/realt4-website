@@ -1,0 +1,170 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'SI 選型指南：地端門禁 vs. 雲端訂閱制門禁完整比較 | RealT4';
+const description = '從斷網風險、資料主權、供應鏈資安到長期持有成本（TCO），完整解析純地端門禁與雲端訂閱制門禁差異，提供台灣 SI 與科技廠採購 RFP 審查重點。';
+---
+
+<Layout 
+	title={title} 
+	description={description} 
+	lang="zh" 
+	hreflang={{ 'zh-Hant': 'https://global.realt4.com/blog/on-premises-vs-cloud-access-control/' }}
+>
+	<Header lang="zh" />
+	
+	<main class="py-12 sm:py-20">
+		<article class="rt4-container max-w-4xl">
+			<!-- Top Navigation & Meta -->
+			<div class="mb-12 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+				<a href="/blog/" class="group flex items-center text-sm font-medium text-slate-400 transition hover:text-cyan-400">
+					<span class="mr-2 transition-transform group-hover:-translate-x-1">←</span> 返回技術專欄
+				</a>
+				<div class="flex items-center gap-3 text-xs text-slate-500">
+					<span class="rounded-full bg-cyan-500/10 px-2 py-1 text-cyan-400 ring-1 ring-inset ring-cyan-500/20">選型指南</span>
+					<span>2026-12-28</span>
+					<span class="hidden sm:inline">·</span>
+					<span class="hidden sm:inline">閱讀約 4 分鐘</span>
+				</div>
+			</div>
+
+			<!-- Article Header -->
+			<header class="mb-12">
+				<h1 class="mb-6 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+					SI 選型指南：地端門禁 vs. 雲端訂閱制門禁完整比較
+				</h1>
+				<div class="h-1 w-20 bg-cyan-500"></div>
+			</header>
+
+			<!-- Article Content -->
+			<div class="prose prose-invert max-w-none space-y-12 text-slate-300 leading-relaxed">
+				
+				<!-- Section 1 -->
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-4">前言：為什麼門禁選型越來越容易卡關？</h2>
+					<p>
+						在早期的門禁系統投標中，SI（系統整合商）與業主關注的焦點通常集中在「讀卡速度」、「硬體耐用度」或「品牌知名度」。然而，隨著企業對資安合規（Compliance）與營運韌性（Resilience）的要求提升，現在的 RFP 審查重點已發生根本性轉變。
+					</p>
+					<p class="mt-4">
+						現代企業在面對門禁方案時，必須正面回答幾個關鍵問題：<br/>
+						<span class="text-cyan-400">「如果外部網路中斷，員工還能進出嗎？」</span><br/>
+						<span class="text-cyan-400">「敏感的人員名冊與通行紀錄是否會離開企業內網？」</span><br/>
+						<span class="text-cyan-400">「若未來停止繳納訂閱費，系統是否會直接鎖死？」</span><br/>
+						<span class="text-cyan-400">「軟體來源是否透明，能否通過供應鏈資安審查？」</span>
+					</p>
+				</section>
+
+				<!-- Section 2: Comparison Table -->
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">核心差異比較表</h2>
+					<div class="overflow-x-auto rounded-xl border border-white/10 bg-white/5">
+						<table class="w-full text-left text-sm">
+							<thead class="bg-white/10 text-white">
+								<tr>
+									<th class="p-4 font-semibold">比較項目</th>
+									<th class="p-4 font-semibold">純地端系統（On-Premises）</th>
+									<th class="p-4 font-semibold">雲端訂閱制（Cloud SaaS）</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-white/10">
+								<tr>
+									<td class="p-4 font-medium text-slate-200">網路依賴度</td>
+									<td class="p-4 text-slate-400">外網中斷仍可正常驗證通行與本地管理</td>
+									<td class="p-4 text-slate-400">高度依賴外網連線品質，斷網可能影響權限更新</td>
+								</tr>
+								<tr>
+									<td class="p-4 font-medium text-slate-200">資料主權與隱私</td>
+									<td class="p-4 text-slate-400">人員名冊與紀錄留存企業內網，完全掌控</td>
+									<td class="p-4 text-slate-400">託管於第三方雲端伺服器，需信任服務商資安</td>
+								</tr>
+								<tr>
+									<td class="p-4 font-medium text-slate-200">長期持有成本 (TCO)</td>
+									<td class="p-4 text-slate-400">一次性建置／授權，長期維運成本可控</td>
+									<td class="p-4 text-slate-400">依門數與人數逐年繳交訂閱費，長期成本較高</td>
+								</tr>
+								<tr>
+									<td class="p-4 font-medium text-slate-200">供應鏈與合規彈性</td>
+									<td class="p-4 text-slate-400">可配合內網稽核與嚴格標案資安審查</td>
+									<td class="p-4 text-slate-400">受限於公有雲服務條款與第三方資安政策</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+				<!-- Section 3 -->
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">SI 寫進投標建議書（RFP）最常被問的 3 個審查重點</h2>
+					<div class="grid gap-6">
+						<div class="rounded-lg border border-white/10 bg-white/5 p-6">
+							<h3 class="mb-2 font-bold text-white">1. 高可用與離線韌性</h3>
+							<p class="text-sm text-slate-400">
+								對於工廠、機房與政府機關而言，「可用性」高於一切。系統必須確保在外部網路異常、甚至整個外網斷線的情況下，核心通行功能不受影響，且權限變更能在本地迅速同步。
+							</p>
+						</div>
+						<div class="rounded-lg border border-white/10 bg-white/5 p-6">
+							<h3 class="mb-2 font-bold text-white">2. 最小權限與稽核軌跡</h3>
+							<p class="text-sm text-slate-400">
+								符合資安合規要求的系統應支援角色權限分級（RBAC），並記錄每一筆管理操作與通行紀錄。這不僅是為了事後追溯，更是為了滿足內控與 ISO 27001 等資安稽核要求。
+							</p>
+						</div>
+						<div class="rounded-lg border border-white/10 bg-white/5 p-6">
+							<h3 class="mb-2 font-bold text-white">3. 100% 台灣團隊自主研發</h3>
+							<p class="text-sm text-slate-400">
+								在供應鏈安全至上的今天，核心軟體來源必須透明且非貼牌。由台灣原廠直接開發的系統，能更快速地配合政府與科技廠的資安審查，並在整合評估與後續維護中提供直接的技術支援。
+							</p>
+						</div>
+					</div>
+				</section>
+
+				<!-- Section 4 -->
+				<section>
+					<h2 class="text-2xl font-bold text-white mb-6">怎麼選？給 SI 與業主的實務建議</h2>
+					<div class="grid gap-8 md:grid-cols-2">
+						<div class="space-y-4">
+							<h4 class="text-lg font-semibold text-cyan-400">適合雲端訂閱制的場域</h4>
+							<ul class="list-disc list-inside text-sm text-slate-400 space-y-2">
+								<li>跨國多據點且需統一管理</li>
+								<li>無人小型門市或快閃店</li>
+								<li>對資料主權要求較低的商業空間</li>
+								<li>追求快速部署、免伺服器維護</li>
+							</ul>
+						</div>
+						<div class="space-y-4">
+							<h4 class="text-lg font-semibold text-cyan-400">強烈建議純地端部署的場域</h4>
+							<ul class="list-disc list-inside text-sm text-slate-400 space-y-2">
+								<li>政府機關、軍事設施</li>
+								<li>科技廠房、半導體研發中心</li>
+								<li>金融機構、關鍵基礎設施</li>
+								<li>對資料隱私與主權有嚴格要求的企業廠辦</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+			</div>
+
+			<!-- CTA Section -->
+			<section class="mt-20 rounded-[var(--radius)] border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-transparent p-8 sm:p-12">
+				<div class="text-center">
+					<h2 class="mb-4 text-2xl font-bold text-white sm:text-3xl">正在評估純地端門禁方案？</h2>
+					<p class="mx-auto mb-10 max-w-2xl text-slate-400">
+						T-NEXUS LITE 由 100% 台灣團隊自主研發，採純地端獨立部署、外網中斷仍可離線驗證，支援 Modbus TCP 工業標準，單套系統最多管理 64 道門鎖。
+					</p>
+					<div class="flex flex-wrap justify-center gap-4">
+						<a href="/t-nexus-lite/" class="rounded-full bg-cyan-500 px-8 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-400 hover:scale-105">
+							查看 T-NEXUS LITE 完整規格
+						</a>
+						<a href="/t-nexus-lite/#demo" class="rounded-full border border-white/20 bg-white/5 px-8 py-3 text-sm font-bold text-white transition hover:bg-white/10 hover:scale-105">
+							預約 Demo / SI 專案諮詢
+						</a>
+					</div>
+				</div>
+			</section>
+
+		</article>
+	</main>
+
+	<Footer lang="zh" />
+</Layout>
