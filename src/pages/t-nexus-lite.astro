@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/tnexus/Hero.astro';
+import Benefits from '../components/tnexus/Benefits.astro';
+import Architecture from '../components/tnexus/Architecture.astro';
+import Faq from '../components/tnexus/Faq.astro';
+import DemoForm from '../components/tnexus/DemoForm.astro';
+
+const title = 'T-NEXUS LITE｜企業級地端電子門禁管理系統';
+const description = '專為中小型企業、廠區與重視資料隱私的場域打造。透過標準化協定與直覺網頁後台，輕鬆管理多達 64 道門鎖，所有人員與進出紀錄 100% 留存於企業內部網路。';
+const url = new URL('/t-nexus-lite/', Astro.site);
+const image = new URL('/assets/realt4-logo.png', Astro.site);
+---
+
+<Layout title={title} description={description} lang="zh" customSocialMeta>
+  <Fragment slot="head">
+    <link rel="canonical" href={url} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content="RealT4" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+  </Fragment>
+  <Header lang="zh" />
+  <main class="bg-slate-950 text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
+    <Hero />
+    <Benefits />
+    <Architecture />
+    <Faq />
+    <DemoForm />
+    <div id="toast" role="status" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-cyan-500/40 bg-slate-900/95 px-4 py-3 text-xs font-medium text-cyan-200 shadow-2xl backdrop-blur"></div>
+  </main>
+  <Footer lang="zh" />
+</Layout>
+
+<style>
+  main {
+    font-family: Inter, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  }
+  main :global(section[id]) { scroll-margin-top: 76px; }
+  main ::-webkit-scrollbar { width: 8px; }
+  main ::-webkit-scrollbar-track { background: #020617; }
+  main ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+  main ::-webkit-scrollbar-thumb:hover { background: #334155; }
+</style>

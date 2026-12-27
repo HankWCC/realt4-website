@@ -1,0 +1,127 @@
+---
+import Icon from './Icon.astro';
+const mockupDoors = [
+  { id: 1, name: 'A1 大門門鎖', ip: '192.168.13.20', online: true, open: true },
+  { id: 2, name: 'A2 會議室 A', ip: '192.168.13.21', online: true, open: false },
+  { id: 3, name: 'A3 伺服器機房', ip: '192.168.13.22', online: true, open: false },
+  { id: 4, name: 'B1 研發部入口', ip: '192.168.13.23', online: true, open: true },
+  { id: 5, name: 'B2 後門通道', ip: '192.168.13.25', online: false, open: false },
+  { id: 6, name: 'C1 倉儲管制門', ip: '192.168.13.26', online: true, open: false },
+];
+---
+
+<!-- ==================== 2. Hero 首屏區塊 ==================== -->
+<section id="hero" class="relative overflow-hidden bg-grid pt-12 pb-20 sm:pt-16 sm:pb-28">
+  <!-- 背景光暈 -->
+  <div class="pointer-events-none absolute top-10 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 to-cyan-500/15 blur-3xl"></div>
+
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+    <!-- 左側文案 -->
+    <div class="lg:col-span-6">
+      <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-300">
+        <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        100% 地端私有化部署・工業級 Modbus TCP
+      </div>
+
+      <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+        自主可控、不綁硬體的<br />
+        <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">企業級地端門禁管理平台</span>
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        專為中小型企業、廠區與重視資料隱私的場域打造。透過標準化協定與直覺網頁後台，輕鬆管理多達 <strong class="text-white">64 道門鎖</strong>，所有人員與進出紀錄 100% 留存於企業內部網路。
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+        <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-500/25 transition hover:from-blue-400 hover:to-cyan-400 hover:-translate-y-0.5">
+          預約系統展示 (Demo)
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <a href="#architecture" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 hover:bg-slate-800 hover:text-white">
+          <Icon name="network" class="h-4 w-4 text-cyan-400" />
+          檢視系統架構
+        </a>
+      </div>
+
+      <!-- 信任重點小標 -->
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+        <span class="inline-flex items-center gap-1.5"><Icon name="circle-check" class="h-4 w-4 text-emerald-400" /> 斷開外網照常運作</span>
+        <span class="inline-flex items-center gap-1.5"><Icon name="circle-check" class="h-4 w-4 text-emerald-400" /> 免安裝電腦端軟體</span>
+        <span class="inline-flex items-center gap-1.5"><Icon name="circle-check" class="h-4 w-4 text-emerald-400" /> 快速容器化部署</span>
+      </div>
+    </div>
+
+    <!-- 右側：深色模式「T-NEXUS Console 門禁管理後台」示意卡片 -->
+    <div class="lg:col-span-6">
+      <div class="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 shadow-2xl shadow-black/60 backdrop-blur sm:p-5">
+        <!-- Mockup 視窗頂部 -->
+        <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2">
+            <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+            <span class="ml-2 text-xs font-semibold text-slate-300">T-NEXUS Console — 門禁設備即時狀態</span>
+          </div>
+          <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-400">
+            內網連線正常
+          </span>
+        </div>
+
+        <!-- 6 張門鎖即時狀態示意卡片 (可點擊模擬開關) -->
+        <div id="mockup-doors" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {mockupDoors.map(door => (
+            <div class:list={['rounded-xl border p-3.5 transition hover:border-slate-700',
+              door.online ? 'border-slate-800 bg-slate-950/80' : 'border-red-500/30 bg-red-950/15']}>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white">{door.name}</span>
+                <span class:list={['inline-flex items-center gap-1.5 text-[10px] font-medium',
+                  door.online ? 'text-emerald-400' : 'text-red-400']}>
+                  <span class:list={['h-1.5 w-1.5 rounded-full', door.online ? 'bg-emerald-400 animate-pulse' : 'bg-red-400']}></span>
+                  {door.online ? '連線中' : '斷線'}
+                </span>
+              </div>
+              <div class="mt-2 flex items-center justify-between">
+                <span class="font-mono text-[10px] text-slate-500">{door.ip}</span>
+                <button type="button" disabled={!door.online} aria-label={door.name} aria-pressed={String(door.open)}
+                  class="group inline-flex items-center gap-1.5 rounded-full bg-slate-800 px-2.5 py-1 text-[10px] font-bold text-slate-300 transition enabled:hover:bg-slate-700 disabled:cursor-not-allowed disabled:text-slate-600 aria-pressed:bg-blue-600 aria-pressed:text-white aria-pressed:enabled:hover:bg-blue-500">
+                  <span class="h-2 w-2 rounded-full bg-slate-500 group-aria-pressed:bg-cyan-300"></span>
+                  <span data-state>{door.open ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-[11px] text-slate-400">
+          <span class="inline-flex items-center gap-1.5">
+            <Icon name="activity" class="h-3.5 w-3.5 text-cyan-400" />
+            後端自動輪詢中・即時寫入進出紀錄
+          </span>
+          <span class="font-mono text-slate-500">試著點擊上方開關體驗</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { showToast } from './toast';
+
+  document.querySelectorAll<HTMLButtonElement>('#mockup-doors button:enabled').forEach(button => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(open));
+      button.querySelector('[data-state]')!.textContent = open ? 'ON' : 'OFF';
+      showToast(`已模擬送出指令：${button.getAttribute('aria-label')} → ${open ? 'ON（已開門）' : 'OFF（已上鎖）'}`);
+    });
+  });
+</script>
+
+<style>
+  .bg-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  }
+</style>

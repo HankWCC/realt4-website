@@ -1,0 +1,30 @@
+---
+interface Props {
+	lang?: 'en' | 'zh';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const copyrightText = lang === 'zh' 
+	? '© 2026 RealT4. 版權所有。'
+	: '© 2026 RealT4. All rights reserved.';
+---
+
+<footer class="border-t border-white/10 py-12">
+	<div class="rt4-container flex flex-col items-center justify-between gap-6 text-center">
+		<div class="flex items-center gap-2 opacity-60">
+			<img src="/assets/realt4-logo.png" alt="RealT4 Logo" class="h-6 w-6 grayscale brightness-200" />
+			<span class="text-sm font-medium opacity-80">RealT4</span>
+		</div>
+		<slot />
+		<p class="text-xs text-slate-500">
+			{copyrightText}
+		</p>
+	</div>
+</footer>
+
+<style>
+	footer {
+		background: var(--bg);
+	}
+</style>

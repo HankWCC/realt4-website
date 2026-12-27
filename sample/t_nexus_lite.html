@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T-NEXUS LITE｜企業級地端電子門禁管理系統</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              950: '#020617',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 細緻科技感背景網格與光暈 */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    }
+    /* FAQ 手風琴平滑動畫 */
+    .faq-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .faq-item.open .faq-content {
+      max-height: 300px;
+      opacity: 1;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+    /* 捲軸美化 */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #020617;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+  <!-- ==================== 1. 頂部固定導覽列 (Navbar) ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/20 transition group-hover:scale-105">
+          <i data-lucide="shield-check" class="h-5 w-5"></i>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-base font-extrabold tracking-wide text-white">T-NEXUS <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">LITE</span></span>
+          <span class="mt-0.5 text-[10px] font-medium tracking-wider text-slate-400">ON-PREMISE ACS</span>
+        </div>
+      </a>
+
+      <!-- 中間錨點連結 (桌面版) -->
+      <nav class="hidden items-center gap-7 md:flex">
+        <a href="#pain-points" class="text-sm font-medium text-slate-300 transition hover:text-cyan-400">痛點解決</a>
+        <a href="#features" class="text-sm font-medium text-slate-300 transition hover:text-cyan-400">核心優勢</a>
+        <a href="#architecture" class="text-sm font-medium text-slate-300 transition hover:text-cyan-400">系統架構</a>
+        <a href="#use-cases" class="text-sm font-medium text-slate-300 transition hover:text-cyan-400">適用場域</a>
+        <a href="#faq" class="text-sm font-medium text-slate-300 transition hover:text-cyan-400">常見問題</a>
+      </nav>
+
+      <!-- 右側 CTA 與手機選單按鈕 -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 transition hover:from-blue-400 hover:to-cyan-400 sm:inline-flex">
+          預約 Demo
+        </a>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center rounded-lg border border-slate-800 p-2 text-slate-300 hover:bg-slate-800 md:hidden" aria-label="開啟導覽選單">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版下拉選單 -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-slate-950/95 px-4 pb-5 pt-3 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col space-y-2">
+        <a href="#pain-points" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-400">痛點解決</a>
+        <a href="#features" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-400">核心優勢</a>
+        <a href="#architecture" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-400">系統架構</a>
+        <a href="#use-cases" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-400">適用場域</a>
+        <a href="#faq" onclick="toggleMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 hover:bg-slate-900 hover:text-cyan-400">常見問題</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="mt-2 rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 px-4 py-2.5 text-center text-sm font-semibold text-white">預約 Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 2. Hero 首屏區塊 ==================== -->
+    <section id="hero" class="relative overflow-hidden bg-grid pt-28 pb-20 sm:pt-36 sm:pb-28">
+      <!-- 背景光暈 -->
+      <div class="pointer-events-none absolute top-10 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-600/20 to-cyan-500/15 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <!-- 左側文案 -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1.5 text-xs font-semibold text-cyan-300">
+            <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            100% 地端私有化部署・工業級 Modbus TCP
+          </div>
+
+          <h1 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+            自主可控、不綁硬體的<br />
+            <span class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">企業級地端門禁管理平台</span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            專為中小型企業、廠區與重視資料隱私的場域打造。透過標準化協定與直覺網頁後台，輕鬆管理多達 <strong class="text-white">64 道門鎖</strong>，所有人員與進出紀錄 100% 留存於企業內部網路。
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-500/25 transition hover:from-blue-400 hover:to-cyan-400 hover:-translate-y-0.5">
+              預約系統展示 (Demo)
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#architecture" class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-500/50 hover:bg-slate-800 hover:text-white">
+              <i data-lucide="network" class="h-4 w-4 text-cyan-400"></i>
+              檢視系統架構
+            </a>
+          </div>
+
+          <!-- 信任重點小標 -->
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i> 斷開外網照常運作</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i> 免安裝電腦端軟體</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i> 快速容器化部署</span>
+          </div>
+        </div>
+
+        <!-- 右側：深色模式「T-NEXUS Console 門禁管理後台」示意卡片 -->
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 shadow-2xl shadow-black/60 backdrop-blur sm:p-5">
+            <!-- Mockup 視窗頂部 -->
+            <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="h-2.5 w-2.5 rounded-full bg-red-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-500/80"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 text-xs font-semibold text-slate-300">T-NEXUS Console — 門禁設備即時狀態</span>
+              </div>
+              <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-medium text-emerald-400">
+                內網連線正常
+              </span>
+            </div>
+
+            <!-- 6 張門鎖即時狀態示意卡片 (可點擊模擬開關) -->
+            <div id="mockup-doors" class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <!-- JS 動態渲染 -->
+            </div>
+
+            <div class="mt-4 flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/70 px-3.5 py-2.5 text-[11px] text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="activity" class="h-3.5 w-3.5 text-cyan-400"></i>
+                後端自動輪詢中・即時寫入進出紀錄
+              </span>
+              <span class="font-mono text-slate-500">試著點擊上方開關體驗</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 客戶痛點對照 (Pain Points vs. Solution) ==================== -->
+    <section id="pain-points" class="border-t border-slate-800/80 bg-slate-900/40 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Pain Points vs. Solution</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">解決傳統門禁的 3 大管理難題</h2>
+          <p class="mt-3 text-sm text-slate-400 sm:text-base">從硬體彈性、資安合規到稽核留存，一次補齊企業最在意的關鍵缺口。</p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <!-- 卡片 1 -->
+          <div class="group rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition duration-300 hover:border-cyan-500/40 hover:-translate-y-1">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+              <i data-lucide="unlock" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">擺脫單一硬體綁架</h3>
+            <div class="mt-4 space-y-3 text-sm">
+              <div class="rounded-lg border border-red-500/20 bg-red-500/5 p-3">
+                <div class="mb-1 text-[11px] font-semibold text-red-400">✕ 傳統門禁痛點</div>
+                <p class="text-slate-400">封閉式廠商 SDK 難以擴充，後續新增門鎖或更換設備成本高昂。</p>
+              </div>
+              <div class="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
+                <div class="mb-1 text-[11px] font-semibold text-emerald-400">✓ T-NEXUS LITE 解法</div>
+                <p class="text-slate-200">採用標準 <strong class="text-white">Modbus TCP</strong> 工業協定，硬體選擇彈性高，不受單一供應商限制。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片 2 -->
+          <div class="group rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition duration-300 hover:border-cyan-500/40 hover:-translate-y-1">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+              <i data-lucide="shield-alert" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">消除雲端資安疑慮</h3>
+            <div class="mt-4 space-y-3 text-sm">
+              <div class="rounded-lg border border-red-500/20 bg-red-500/5 p-3">
+                <div class="mb-1 text-[11px] font-semibold text-red-400">✕ 傳統門禁痛點</div>
+                <p class="text-slate-400">人員名單與進出資料上傳公有雲有外流風險，外網斷線時甚至無法管門。</p>
+              </div>
+              <div class="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
+                <div class="mb-1 text-[11px] font-semibold text-emerald-400">✓ T-NEXUS LITE 解法</div>
+                <p class="text-slate-200"><strong class="text-white">100% 地端內網運作</strong>，資料完全留存於自有伺服器，斷開外網照常穩定管門。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 卡片 3 -->
+          <div class="group rounded-2xl border border-slate-800 bg-slate-900/80 p-6 transition duration-300 hover:border-cyan-500/40 hover:-translate-y-1">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+              <i data-lucide="file-check-2" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">解決稽核紀錄分散</h3>
+            <div class="mt-4 space-y-3 text-sm">
+              <div class="rounded-lg border border-red-500/20 bg-red-500/5 p-3">
+                <div class="mb-1 text-[11px] font-semibold text-red-400">✕ 傳統門禁痛點</div>
+                <p class="text-slate-400">各門鎖紀錄分散在不同設備，人工彙整耗時且容易遺漏異常事件。</p>
+              </div>
+              <div class="rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-3">
+                <div class="mb-1 text-[11px] font-semibold text-emerald-400">✓ T-NEXUS LITE 解法</div>
+                <p class="text-slate-200"><strong class="text-white">自動化雙軌紀錄</strong>，開關門操作、刷卡結果與異常狀態完整集中留存。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 核心優勢 (4 張特色卡片) ==================== -->
+    <section id="features" class="border-t border-slate-800/80 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Core Advantages</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">專為企業穩定營運打造的核心優勢</h2>
+        </div>
+
+        <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-blue-500/40 hover:bg-slate-900">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
+              <i data-lucide="server" class="h-5 w-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">100% 地端私有化</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              容器化快速部署於企業內部伺服器，免除雲端月租與資料外洩疑慮，資料主權完全自主。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-blue-500/40 hover:bg-slate-900">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
+              <i data-lucide="cpu" class="h-5 w-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">標準 Modbus 工業協定</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              單套系統支援 5 組硬體閘道、最多 64 道電子門鎖，擴充與替換硬體皆具高度彈性。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-blue-500/40 hover:bg-slate-900">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
+              <i data-lucide="radio" class="h-5 w-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">主動控制＋被動稽核</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              網頁端支援遠端開關門與卡片權限配對；後端自動定期輪詢，忠實記錄成功、失敗與狀態變化。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 transition hover:border-blue-500/40 hover:bg-slate-900">
+            <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 text-cyan-400">
+              <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+            </div>
+            <h3 class="text-base font-bold text-white">現代化網頁管理介面</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-400">
+              支援電腦與行動裝置 RWD 響應式瀏覽，無需安裝任何電腦端軟體即可隨時管理。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 系統架構與支援規模 ==================== -->
+    <section id="architecture" class="border-t border-slate-800/80 bg-slate-900/40 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">System Architecture</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">清晰穩定的系統架構與擴充規模</h2>
+          <p class="mt-3 text-sm text-slate-400 sm:text-base">模組化分層設計，從網頁後台到底層電子門鎖一目了然。</p>
+        </div>
+
+        <!-- 視覺化流程區塊 -->
+        <div class="mt-14 rounded-2xl border border-slate-800 bg-slate-950/80 p-6 sm:p-10">
+          <div class="grid items-center gap-4 lg:grid-cols-7">
+            <!-- Node 1: Web Console -->
+            <div class="rounded-xl border border-blue-500/30 bg-slate-900 p-5 text-center lg:col-span-1">
+              <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-blue-500/15 text-blue-400">
+                <i data-lucide="monitor-smartphone" class="h-6 w-6"></i>
+              </div>
+              <div class="text-sm font-bold text-white">管理員網頁後台</div>
+              <div class="mt-1 text-[11px] text-slate-400">Web Console</div>
+            </div>
+
+            <div class="flex justify-center text-cyan-400">
+              <i data-lucide="arrow-left-right" class="h-5 w-5 rotate-90 lg:rotate-0"></i>
+            </div>
+
+            <!-- Node 2: On-Premise Server -->
+            <div class="rounded-xl border border-cyan-500/40 bg-gradient-to-b from-slate-800 to-slate-900 p-5 text-center shadow-lg shadow-cyan-500/10 lg:col-span-1">
+              <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-500/20 text-cyan-300">
+                <i data-lucide="database" class="h-6 w-6"></i>
+              </div>
+              <div class="text-sm font-bold text-white">內部部署伺服器</div>
+              <div class="mt-1 text-[11px] text-cyan-300/90">T-NEXUS LITE 資料庫與服務</div>
+            </div>
+
+            <div class="flex justify-center text-cyan-400">
+              <i data-lucide="arrow-left-right" class="h-5 w-5 rotate-90 lg:rotate-0"></i>
+            </div>
+
+            <!-- Node 3: 5 Gateways -->
+            <div class="rounded-xl border border-slate-700 bg-slate-900 p-5 text-center lg:col-span-1">
+              <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-400">
+                <i data-lucide="router" class="h-6 w-6"></i>
+              </div>
+              <div class="text-sm font-bold text-white">5 組閘道器</div>
+              <div class="mt-1 text-[11px] text-slate-400">Modbus TCP Gateways</div>
+            </div>
+
+            <div class="flex justify-center text-cyan-400">
+              <i data-lucide="arrow-left-right" class="h-5 w-5 rotate-90 lg:rotate-0"></i>
+            </div>
+
+            <!-- Node 4: 64 Locks -->
+            <div class="rounded-xl border border-emerald-500/30 bg-slate-900 p-5 text-center lg:col-span-1">
+              <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <i data-lucide="lock" class="h-6 w-6"></i>
+              </div>
+              <div class="text-sm font-bold text-white">最多 64 道電子門鎖</div>
+              <div class="mt-1 text-[11px] text-slate-400">分組獨立控管</div>
+            </div>
+          </div>
+
+          <!-- 5 組閘道對應分配明細 -->
+          <div class="mt-8 grid grid-cols-2 gap-3 border-t border-slate-800 pt-6 sm:grid-cols-3 lg:grid-cols-5">
+            <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-center">
+              <div class="text-[11px] font-semibold text-cyan-400">Gateway 1</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-300">Locks 1–14</div>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-center">
+              <div class="text-[11px] font-semibold text-cyan-400">Gateway 2</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-300">Locks 15–28</div>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-center">
+              <div class="text-[11px] font-semibold text-cyan-400">Gateway 3</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-300">Locks 29–42</div>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-center">
+              <div class="text-[11px] font-semibold text-cyan-400">Gateway 4</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-300">Locks 43–56</div>
+            </div>
+            <div class="col-span-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2.5 text-center sm:col-span-1">
+              <div class="text-[11px] font-semibold text-cyan-400">Gateway 5</div>
+              <div class="mt-0.5 font-mono text-xs text-slate-300">Locks 57–64</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 個關鍵數據指標卡片 -->
+        <div class="mt-8 grid gap-5 sm:grid-cols-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 text-center">
+            <div class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">64 道</div>
+            <div class="mt-2 text-sm font-semibold text-white">最大支援門鎖數</div>
+            <p class="mt-1 text-xs text-slate-400">滿足中小型企業、廠辦與多區域控管需求</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 text-center">
+            <div class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">5 組</div>
+            <div class="mt-2 text-sm font-semibold text-white">硬體閘道擴充</div>
+            <p class="mt-1 text-xs text-slate-400">標準 Modbus TCP 協定，彈性分散佈線</p>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 text-center">
+            <div class="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-4xl font-extrabold text-transparent sm:text-5xl">100%</div>
+            <div class="mt-2 text-sm font-semibold text-white">內網資料留存</div>
+            <p class="mt-1 text-xs text-slate-400">所有人員權限與進出紀錄絕不上傳公有雲</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 適用場域 (Use Cases) ==================== -->
+    <section id="use-cases" class="border-t border-slate-800/80 py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Use Cases</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">多元企業場域的理想門禁選擇</h2>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-7 transition hover:border-cyan-500/40">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+              <i data-lucide="building-2" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">中小企業辦公室</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+              彈性控管公司大門、會議室與主管空間，人員到職或離職時可快速配對或撤銷門禁卡權限，行政人員免煩惱。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-7 transition hover:border-cyan-500/40">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-400">
+              <i data-lucide="factory" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">製造業廠房 / 倉儲</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+              搭配工業級 Modbus TCP 協定，即使廠區內部網路環境單純或完全隔離外網，依然能維持長期穩定運作。
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/75 p-7 transition hover:border-cyan-500/40">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-400">
+              <i data-lucide="shield" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">機房 / 研發管制區</h3>
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+              針對高機密或關鍵設施區域提供嚴格門鎖控管，所有開鎖成功、失敗與狀態變化皆自動留存完整稽核紀錄。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 常見問題 (FAQ 手風琴) ==================== -->
+    <section id="faq" class="border-t border-slate-800/80 bg-slate-900/40 py-20 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">FAQ</span>
+          <h2 class="mt-2 text-3xl font-extrabold text-white sm:text-4xl">常見問題</h2>
+        </div>
+
+        <div class="mt-12 space-y-4">
+          <div class="faq-item open rounded-xl border border-slate-800 bg-slate-900/80">
+            <button onclick="toggleFaq(this)" class="flex w-full items-center justify-between px-6 py-4 text-left text-base font-semibold text-white">
+              <span>沒有外網（網際網路）可以使用嗎？</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm leading-relaxed text-slate-400">
+                可以！T-NEXUS LITE 為 100% 地端私有化部署系統，管理後台、資料庫與門禁閘道通訊皆在企業內部區域網路（LAN）完成，完全不依賴外部雲端或網際網路，斷開外網依然能正常遠端開門與留存進出紀錄。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-slate-800 bg-slate-900/80">
+            <button onclick="toggleFaq(this)" class="flex w-full items-center justify-between px-6 py-4 text-left text-base font-semibold text-white">
+              <span>既有的門鎖設備可以整合嗎？</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm leading-relaxed text-slate-400">
+                只要您的既有門鎖控制器或轉接閘道支援標準 <strong class="text-slate-200">Modbus TCP</strong> 協定，即可透過我們的評估與設定流程整合納入 T-NEXUS LITE 統一管理。預約 Demo 時歡迎提供設備型號，我們的團隊將為您免費評估相容性。
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item rounded-xl border border-slate-800 bg-slate-900/80">
+            <button onclick="toggleFaq(this)" class="flex w-full items-center justify-between px-6 py-4 text-left text-base font-semibold text-white">
+              <span>單套系統最多支援幾道門鎖？</span>
+              <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-cyan-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-content">
+              <p class="px-6 pb-5 text-sm leading-relaxed text-slate-400">
+                標準版單套系統預設支援 <strong class="text-slate-200">5 組 Modbus TCP 閘道、最多 64 道電子門鎖</strong>（Locks 1–14、15–28、29–42、43–56、57–64）。若您的場域有超過 64 道門鎖的擴充需求，也歡迎聯繫我們規劃客製化部署方案。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. 底部 CTA 與預約展示表單 ==================== -->
+    <section id="contact" class="border-t border-slate-800/80 py-20 sm:py-24 relative overflow-hidden">
+      <div class="pointer-events-none absolute bottom-0 left-1/2 h-[360px] w-[640px] -translate-x-1/2 rounded-full bg-blue-600/15 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl border border-slate-700/80 bg-slate-900/90 p-7 shadow-2xl sm:p-10">
+          <div class="text-center">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
+              <i data-lucide="calendar-check" class="h-3.5 w-3.5"></i> 免費諮詢與場域評估
+            </span>
+            <h2 class="mt-4 text-3xl font-extrabold text-white sm:text-4xl">準備好升級您的門禁管理系統了嗎？</h2>
+            <p class="mt-3 text-sm text-slate-400">留下您的聯絡資訊，我們的顧問將於 1 個工作天內與您聯繫安排線上或現場系統展示。</p>
+          </div>
+
+          <!-- 表單 -->
+          <form id="demo-form" class="mt-8 space-y-5">
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="company" class="mb-1.5 block text-xs font-medium text-slate-300">公司名稱 *</label>
+                <input id="company" required type="text" placeholder="例如：緯創軟體股份有限公司" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30" />
+              </div>
+              <div>
+                <label for="name" class="mb-1.5 block text-xs font-medium text-slate-300">聯絡人姓名 *</label>
+                <input id="name" required type="text" placeholder="例如：王大明" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30" />
+              </div>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="contact-info" class="mb-1.5 block text-xs font-medium text-slate-300">聯絡 Email / 電話 *</label>
+                <input id="contact-info" required type="text" placeholder="example@company.com / 02-1234-5678" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30" />
+              </div>
+              <div>
+                <label for="door-count" class="mb-1.5 block text-xs font-medium text-slate-300">預計門鎖數量</label>
+                <select id="door-count" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30">
+                  <option value="1-14">1–14 道（1 組閘道）</option>
+                  <option value="15-28">15–28 道（2 組閘道）</option>
+                  <option value="29-42">29–42 道（3 組閘道）</option>
+                  <option value="43-64">43–64 道（4–5 組閘道）</option>
+                  <option value="64+">64 道以上（客製評估）</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="notes" class="mb-1.5 block text-xs font-medium text-slate-300">補充說明（選填）</label>
+              <textarea id="notes" rows="3" placeholder="例如：預計導入時程、是否已有既有門鎖硬體需要整合..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/30"></textarea>
+            </div>
+
+            <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-blue-500/25 transition hover:from-blue-400 hover:to-cyan-400">
+              <i data-lucide="send" class="h-4 w-4"></i>
+              送出預約展示申請
+            </button>
+          </form>
+
+          <!-- 送出成功畫面 -->
+          <div id="demo-success" class="hidden mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center">
+            <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400">
+              <i data-lucide="check-circle-2" class="h-7 w-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">已收到您的預約展示申請！</h3>
+            <p class="mt-2 text-sm text-slate-300">感謝您對 T-NEXUS LITE 的興趣，我們的專人將於 1 個工作天內與您聯繫。</p>
+            <button type="button" onclick="resetDemoForm()" class="mt-5 rounded-lg border border-slate-600 px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800">
+              填寫另一筆申請
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 9. 頁尾 (Footer) ==================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-10">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <div class="flex items-center gap-2.5">
+        <div class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 text-slate-950">
+          <i data-lucide="shield-check" class="h-4 w-4"></i>
+        </div>
+        <span class="text-sm font-bold text-white">T-NEXUS LITE</span>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
+        <a href="#pain-points" class="hover:text-cyan-400">痛點解決</a>
+        <a href="#features" class="hover:text-cyan-400">核心優勢</a>
+        <a href="#architecture" class="hover:text-cyan-400">系統架構</a>
+        <a href="#use-cases" class="hover:text-cyan-400">適用場域</a>
+        <a href="#faq" class="hover:text-cyan-400">常見問題</a>
+      </div>
+
+      <p class="text-xs text-slate-500">© 2026 T-NEXUS LITE. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden rounded-xl border border-cyan-500/40 bg-slate-900/95 px-4 py-3 text-xs font-medium text-cyan-200 shadow-2xl backdrop-blur"></div>
+
+  <script>
+    // 初始化 Lucide 圖示
+    lucide.createIcons();
+
+    // 手機選單切換
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Hero Mockup 門鎖狀態資料與互動切換
+    const mockupDoors = [
+      { id: 1, name: 'A1 大門門鎖', ip: '192.168.13.20', online: true, open: true },
+      { id: 2, name: 'A2 會議室 A', ip: '192.168.13.21', online: true, open: false },
+      { id: 3, name: 'A3 伺服器機房', ip: '192.168.13.22', online: true, open: false },
+      { id: 4, name: 'B1 研發部入口', ip: '192.168.13.23', online: true, open: true },
+      { id: 5, name: 'B2 後門通道', ip: '192.168.13.25', online: false, open: false },
+      { id: 6, name: 'C1 倉儲管制門', ip: '192.168.13.26', online: true, open: false },
+    ];
+
+    function renderMockupDoors() {
+      const container = document.getElementById('mockup-doors');
+      container.innerHTML = mockupDoors.map(d => `
+        <div class="rounded-xl border ${d.online ? 'border-slate-800 bg-slate-950/80' : 'border-red-500/30 bg-red-950/15'} p-3.5 transition hover:border-slate-700">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">${d.name}</span>
+            <span class="inline-flex items-center gap-1.5 text-[10px] font-medium ${d.online ? 'text-emerald-400' : 'text-red-400'}">
+              <span class="h-1.5 w-1.5 rounded-full ${d.online ? 'bg-emerald-400 animate-pulse' : 'bg-red-400'}"></span>
+              ${d.online ? '連線中' : '斷線'}
+            </span>
+          </div>
+          <div class="mt-2 flex items-center justify-between">
+            <span class="font-mono text-[10px] text-slate-500">${d.ip}</span>
+            <button
+              type="button"
+              ${!d.online ? 'disabled' : ''}
+              onclick="toggleMockupDoor(${d.id})"
+              class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
+                !d.online
+                  ? 'cursor-not-allowed bg-slate-800 text-slate-600'
+                  : (d.open ? 'bg-blue-600 text-white hover:bg-blue-500' : 'bg-slate-800 text-slate-300 hover:bg-slate-700')
+              }"
+            >
+              <span class="h-2 w-2 rounded-full ${d.open ? 'bg-cyan-300' : 'bg-slate-500'}"></span>
+              ${d.open ? 'ON' : 'OFF'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleMockupDoor(id) {
+      const door = mockupDoors.find(d => d.id === id);
+      if (!door || !door.online) return;
+      door.open = !door.open;
+      renderMockupDoors();
+      showToast(`已模擬送出指令：${door.name} → ${door.open ? 'ON（已開門）' : 'OFF（已上鎖）'}`);
+    }
+
+    renderMockupDoors();
+
+    // FAQ 手風琴
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      item.classList.toggle('open');
+    }
+
+    // 預約 Demo 表單送出
+    document.getElementById('demo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('demo-form').classList.add('hidden');
+      document.getElementById('demo-success').classList.remove('hidden');
+      showToast('預約展示申請已成功送出');
+    });
+
+    function resetDemoForm() {
+      document.getElementById('demo-form').reset();
+      document.getElementById('demo-form').classList.remove('hidden');
+      document.getElementById('demo-success').classList.add('hidden');
+    }
+
+    // Toast 提示
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+  </script>
+</body>
+</html>
